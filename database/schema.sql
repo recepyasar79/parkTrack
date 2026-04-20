@@ -1,3 +1,11 @@
+CREATE TABLE IF NOT EXISTS kullanicilar (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kullanici_adi TEXT UNIQUE NOT NULL,
+    sifre_hash TEXT NOT NULL,
+    rol TEXT CHECK(rol IN ('yonetici','guvenlik')) NOT NULL DEFAULT 'guvenlik',
+    kayit_zamani DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS daireler (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     daire_no TEXT UNIQUE NOT NULL,
