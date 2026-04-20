@@ -4,6 +4,8 @@ const fs = require('fs');
 
 const dbPath = process.env.VERCEL
   ? '/tmp/parktrack.db'
+  : process.env.RENDER
+  ? '/tmp/parktrack.db'
   : path.join(__dirname, '../database/parktrack.db');
 const schemaPath = path.join(__dirname, '../database/schema.sql');
 

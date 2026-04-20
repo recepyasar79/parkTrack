@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: parktrack-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RENDER
+        value: true
+      - key: FRONTEND_URL
+        value: https://frontend-smoky-pi-37.vercel.app
+    healthCheckPath: /api/health
